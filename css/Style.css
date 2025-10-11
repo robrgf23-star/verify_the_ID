@@ -1,34 +1,93 @@
+/* Estilos generales */
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
-  text-align: center;
-  padding: 50px;
-}
-
-h1 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0078ff, #00c6ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
   color: #333;
 }
 
-input, button {
+/* Contenedor principal */
+.container {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 320px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Título */
+h1 {
+  margin-bottom: 10px;
+  color: #0078ff;
+}
+
+/* Descripción */
+p {
+  margin: 8px 0;
+}
+
+/* Input y botón */
+input {
+  width: 100%;
   padding: 10px;
-  margin: 10px;
-  font-size: 16px;
-  border-radius: 5px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  transition: border 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0078ff;
 }
 
 button {
-  background: #007BFF;
+  width: 100%;
+  padding: 10px;
+  background-color: #0078ff;
   color: white;
+  font-size: 1rem;
   border: none;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background 0.3s ease;
 }
 
 button:hover {
-  background: #0056b3;
+  background-color: #005ec7;
 }
 
+/* Resultado */
 #resultado {
-  margin-top: 20px;
+  margin-top: 15px;
+  font-size: 1.1rem;
   font-weight: bold;
-  font-size: 18px;
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: white;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
