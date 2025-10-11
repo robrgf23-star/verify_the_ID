@@ -3,20 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificador de Cédula - Módulo 10</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Verificador de Cédula Dominicana - Módulo 10</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="container">
-    <h1>Validador de Cédula</h1>
-    <p>Verifica si tu número de cédula es válido según el algoritmo del módulo 10.</p>
-    <input type="text" id="cedula" placeholder="Ingresa tu cédula sin guiones">
+    <h1>Verificador de Cédula Dominicana</h1>
+    <p>Ingresa tu número de cédula (sin guiones) para comprobar su validez según el algoritmo del Módulo 10.</p>
+
+    <input 
+      type="text" 
+      id="cedula" 
+      placeholder="Ejemplo: 00113918210" 
+      maxlength="11" 
+      autocomplete="off"
+    >
+
     <button onclick="validarCedula()">Validar</button>
-    <p id="resultado"></p>
+    
+    <div id="resultado"></div>
   </div>
 
   <footer>
-    <p>Proyecto: <strong>verify_the_ID</strong> | Hecho en JavaScript</p>
+    <p>Proyecto: <strong>El programa validará la cédula por el algoritmo</strong> | Desarrollado by Robert Febrillet💻</p>
   </footer>
 
   <script src="js/script.js"></script>
