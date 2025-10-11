@@ -5,32 +5,31 @@ function validarCedula() {
   // Quitar guiones y espacios
   cedula = cedula.replace(/[-\s]/g, "");
 
-  // Verificar formato
-  if (cedula.length !== 11 || isNaN(cedula)) {
+  // Validar que tenga 11 dígitos y sea numérica
+  if (!/^\d{11}$/.test(cedula)) {
     resultado.textContent = "❌ CÉDULA INCORRECTA (Formato inválido)";
-    resultado.style.color = "red";
+    resultado.className = "incorrecto";
     return;
   }
 
-  // Aplicar algoritmo Módulo 10
   let suma = 0;
+  const multiplicadores = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2];
+
   for (let i = 0; i < 10; i++) {
-    let digito = parseInt(cedula.charAt(i));
-    if (i % 2 !== 0) {
-      digito *= 2;
-      if (digito > 9) digito -= 9;
-    }
-    suma += digito;
+    let producto = parseInt(cedula[i]) * multiplicadores[i];
+    if (producto > 9) producto = Math.floor(producto / 10) + (producto % 10);
+    suma += producto;
   }
 
-  const verificador = (10 - (suma % 10)) % 10;
-  const ultimo = parseInt(cedula.charAt(10));
+  const resto = suma % 10;
+  const digitoVerificador = resto === 0 ? 0 : 10 - resto;
+  const ultimoDigito = parseInt(cedula[10]);
 
-  if (verificador === ultimo) {
+  if (digitoVerificador === ultimoDigito) {
     resultado.textContent = "✅ CÉDULA ES CORRECTA";
-    resultado.style.color = "green";
+    resultado.className = "correcto";
   } else {
     resultado.textContent = "❌ CÉDULA INCORRECTA";
-    resultado.style.color = "red";
+    resultado.className = "incorrecto";
   }
 }
