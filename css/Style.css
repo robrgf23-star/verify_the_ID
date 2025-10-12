@@ -14,7 +14,7 @@ body {
 /* Contenedor principal */
 .container {
   background-color: #fff;
-  padding: 30px 40px;
+  padding: 35px 40px;
   border-radius: 16px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
@@ -24,32 +24,36 @@ body {
 
 /* Título */
 h1 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #0078ff;
+  font-size: 1.6rem;
 }
 
 /* Descripción */
-p {
-  margin: 8px 0;
+.container p:first-of-type {
+  color: #555;
+  font-size: 0.95rem;
 }
 
-/* Input y botón */
+/* Input */
 input {
   width: 100%;
   padding: 10px;
   font-size: 1rem;
   border: 1px solid #ccc;
   border-radius: 8px;
-  margin-top: 10px;
+  margin-top: 15px;
   margin-bottom: 15px;
-  transition: border 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 input:focus {
   outline: none;
   border-color: #0078ff;
+  box-shadow: 0 0 8px rgba(0, 120, 255, 0.3);
 }
 
+/* Botón */
 button {
   width: 100%;
   padding: 10px;
@@ -59,28 +63,33 @@ button {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 button:hover {
   background-color: #005ec7;
+  transform: scale(1.03);
 }
 
 /* Resultado */
 #resultado {
-  margin-top: 15px;
-  font-size: 1.1rem;
+  margin-top: 20px;
+  font-size: 1.2rem;
   font-weight: bold;
 }
 
-/* Footer */
-footer {
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: white;
+/* Animaciones */
+.correcto {
+  color: #00b341;
+  animation: parpadeoVerde 1s ease-in-out infinite alternate;
 }
 
-/* Animación de entrada */
+.incorrecto {
+  color: #e91e1e;
+  animation: parpadeoRojo 1s ease-in-out infinite alternate;
+}
+
+/* Animación para el contenedor */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -90,4 +99,24 @@ footer {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Animación del texto correcto */
+@keyframes parpadeoVerde {
+  from { color: #00b341; }
+  to { color: #02ff75; }
+}
+
+/* Animación del texto incorrecto */
+@keyframes parpadeoRojo {
+  from { color: #e91e1e; }
+  to { color: #ff5252; }
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
