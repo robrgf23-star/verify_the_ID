@@ -1,122 +1,152 @@
-/* Estilos generales */
+/* Estilos generales y tipografía */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #0078ff, #00c6ff);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  margin: 0;
-  color: #333;
+    font-family: 'Inter', sans-serif, Arial;
+    background-color: #f7f8fc; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* Mejor que height: 100vh */
+    margin: 0;
+    color: #2c3e50;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
-/* Contenedor principal */
+/* Clase para ocultar elementos visualmente, pero mantenerlos accesibles para lectores de pantalla */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Contenedor principal (main) */
 .container {
-  background-color: #fff;
-  padding: 35px 40px;
-  border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-  text-align: center;
-  width: 320px;
-  animation: fadeIn 0.8s ease;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(44, 62, 80, 0.15); 
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
 }
 
 /* Título */
 h1 {
-  margin-bottom: 8px;
-  color: #0078ff;
-  font-size: 1.6rem;
+    margin-bottom: 5px;
+    color: #007bff;
+    font-size: 1.8rem;
+    font-weight: 700;
 }
 
 /* Descripción */
-.container p:first-of-type {
-  color: #555;
-  font-size: 0.95rem;
+.container p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Grupo de entrada y botón */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 /* Input */
-input {
-  width: 100%;
-  padding: 10px;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+#cedula {
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
-input:focus {
-  outline: none;
-  border-color: #0078ff;
-  box-shadow: 0 0 8px rgba(0, 120, 255, 0.3);
+#cedula:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
 }
 
 /* Botón */
 button {
-  width: 100%;
-  padding: 10px;
-  background-color: #0078ff;
-  color: white;
-  font-size: 1rem;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 button:hover {
-  background-color: #005ec7;
-  transform: scale(1.03);
+    background-color: #0056b3;
+    box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3); 
 }
 
-/* Resultado */
-#resultado {
-  margin-top: 20px;
-  font-size: 1.2rem;
-  font-weight: bold;
+/* Contenedor del Resultado */
+.resultado-box {
+    margin-top: 25px;
+    min-height: 50px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px; 
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: transparent;
+    border: 2px solid #ecf0f1;
+    text-align: left; 
+    gap: 10px;
 }
 
-/* Animaciones */
+/* Estados de Resultado */
 .correcto {
-  color: #00b341;
-  animation: parpadeoVerde 1s ease-in-out infinite alternate;
+    color: #27ae60; 
+    background-color: #e6f7ef; 
+    border-color: #2ecc71;
 }
 
 .incorrecto {
-  color: #e91e1e;
-  animation: parpadeoRojo 1s ease-in-out infinite alternate;
+    color: #e74c3c; 
+    background-color: #fcebeb; 
+    border-color: #e74c3c;
 }
 
-/* Animación para el contenedor */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.loading {
+    color: #3498db; 
+    background-color: #ebf5fb;
+    border-color: #3498db;
+    animation: pulse 1s infinite;
 }
 
-/* Animación del texto correcto */
-@keyframes parpadeoVerde {
-  from { color: #00b341; }
-  to { color: #02ff75; }
-}
-
-/* Animación del texto incorrecto */
-@keyframes parpadeoRojo {
-  from { color: #e91e1e; }
-  to { color: #ff5252; }
+/* Animación de pulsación para el estado de carga */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
 }
 
 /* Footer */
 footer {
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: white;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #bdc3c7;
+}
+
+/* Media Query para pantallas pequeñas */
+@media (max-width: 450px) {
+    .container {
+        padding: 30px 20px;
+    }
 }
