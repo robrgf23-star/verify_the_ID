@@ -2,10 +2,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Referencias a los elementos del DOM
     const cedulaInput = document.getElementById("cedula");
-    const validarButton = document.getElementById("validar-btn"); // Usamos el ID del botón
+    // Asumiendo que el botón tiene el ID 'validar-btn' como en las últimas revisiones
+    const validarButton = document.getElementById("validar-btn"); 
     const resultadoDiv = document.getElementById("resultado");
 
-    // Manejar eventos de forma programática (práctica moderna)
+    // 🔑 MEJORA: Manejar eventos de forma programática
     validarButton.addEventListener('click', validarCedula);
     
     // Permitir validar también al presionar Enter en el input
@@ -15,29 +16,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Limitar el input a solo números mientras se escribe (Mejora de UX)
+    // 🔑 MEJORA: Restricción de solo números en el input para mejor UX
     cedulaInput.addEventListener('input', function (e) {
         // Reemplazar cualquier caracter que NO sea un dígito con una cadena vacía
         e.target.value = e.target.value.replace(/[^0-9]/g, '');
     });
 
     /**
-     * Función principal para validar la Cédula Dominicana
+     * Función principal para validar la Cédula Dominicana usando el Módulo 10.
      */
     function validarCedula() {
         let cedula = cedulaInput.value.trim();
 
-        // 1. Limpiar el resultado y poner un estado de "cargando"
+        // 1. Limpiar el resultado y poner un estado de "cargando" para UX
         resultadoDiv.className = "resultado-box";
         resultadoDiv.innerHTML = '<span>⏳</span> Verificando...';
         resultadoDiv.classList.add("loading");
         
-        // Quitar guiones y espacios
+        // Quitar guiones y espacios (por si acaso)
         cedula = cedula.replace(/[-\s]/g, "");
 
-        // 2. Validación Inicial de Formato
+        // 2. Validación Inicial de Formato (debe tener 11 dígitos)
         if (!/^\d{11}$/.test(cedula)) {
-            // Un pequeño retraso para que el usuario vea el mensaje de "Verificando..."
+            // Retraso para mostrar el estado de "Verificando..." brevemente
             setTimeout(() => {
                 resultadoDiv.classList.remove("loading");
                 resultadoDiv.classList.add("incorrecto");
@@ -50,16 +51,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Simulación de Proceso (UX) y Lógica de Módulo 10
         setTimeout(() => {
             let suma = 0;
-            // Multiplicadores para los primeros 10 dígitos (1, 2, 1, 2, ...)
+            // 🔑 CORRECCIÓN/RESTAURACIÓN de la lógica: Multiplicadores [1, 2, 1, 2...]
             const multiplicadores = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2];
 
             for (let i = 0; i < 10; i++) {
                 let digito = parseInt(cedula[i]);
                 let producto = digito * multiplicadores[i];
                 
-                // Sumar los dígitos del producto si es > 9
+                // Aplicar la regla: si el producto es > 9, sumar sus dígitos (ej: 14 -> 1+4=5)
                 if (producto > 9) {
-                    // La suma de los dígitos es equivalente a (producto % 10) + Math.floor(producto / 10)
                     producto = (producto % 10) + Math.floor(producto / 10);
                 }
                 suma += producto;
@@ -86,6 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <strong>CÉDULA INVÁLIDA:</strong> El dígito correcto debería ser **${digitoVerificadorEsperado}**.
                 `;
             }
-        }, 800); // 800ms para el proceso de validación simulado
+        }, 800); // Duración de la simulación del proceso
     }
 });
