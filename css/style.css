@@ -1,0 +1,154 @@
+/* --------------------
+   1. RESETS & FUENTES
+   -------------------- */
+body {
+    /* 🔑 CENTRADO Y MINIMALISMO: Usa Inter y un fondo suave */
+    font-family: 'Inter', sans-serif, Arial;
+    background-color: #f7f8fc; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra la tarjeta verticalmente */
+    min-height: 100vh;
+    margin: 0;
+    color: #2c3e50;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Oculta elementos visualmente pero mantiene accesibilidad */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* --------------------
+   2. CONTENEDOR (LA TARJETA)
+   -------------------- */
+.card-container {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    /* Sombra elegante y moderna */
+    box-shadow: 0 8px 25px rgba(44, 62, 80, 0.1); 
+    text-align: center;
+    width: 100%;
+    max-width: 350px; /* Ancho un poco más compacto */
+}
+
+h1 {
+    color: #007bff;
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+}
+
+.card-container p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* --------------------
+   3. INPUT & BOTÓN
+   -------------------- */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#cedula {
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+#cedula:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+button {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* --------------------
+   4. RESULTADOS & FEEDBACK
+   -------------------- */
+.resultado-box {
+    margin-top: 25px;
+    min-height: 50px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px; 
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid #ecf0f1;
+    gap: 8px;
+    transition: all 0.4s ease;
+}
+
+/* Estados */
+.correcto {
+    color: #27ae60; 
+    background-color: #e6f7ef; 
+    border-color: #2ecc71;
+}
+
+.incorrecto {
+    color: #e74c3c; 
+    background-color: #fcebeb; 
+    border-color: #e74c3c;
+}
+
+.loading {
+    color: #3498db; 
+    background-color: #ebf5fb;
+    border-color: #3498db;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* --------------------
+   5. FOOTER
+   -------------------- */
+footer {
+    margin-top: 20px; /* Más cerca de la tarjeta */
+    font-size: 0.75rem;
+    color: #bdc3c7;
+}
+
+/* Media Query: Asegura que el footer no se pegue al fondo en pantallas muy pequeñas */
+@media (max-height: 600px) {
+    body {
+        justify-content: flex-start; /* Alinea arriba para evitar cortar contenido */
+    }
+}
